@@ -17,7 +17,7 @@ def reset(tilt=0.0):
 
 print("MuJoCo", mujoco.__version__, "| total mass:", round(m.body_mass.sum(), 3), "kg")
 
-# Test A: zero torque, small initial tilt. It should fall over.
+# test A: small initial tilt. it should fall over (hopefully).
 print("\nTest A: no control, start at 3 deg")
 reset(tilt=0.05)
 for i in range(500):                       # 1 s
@@ -25,7 +25,7 @@ for i in range(500):                       # 1 s
     if i % 50 == 0:
         print(f"t={d.time:.2f}  pitch={np.degrees(pitch(d)):7.1f} deg")
 
-# Test B: constant positive torque on both wheels from upright.
+# test B: constant positive torque on both wheels from upright.
 print("\nTest B: +0.05 N*m on both wheels")
 reset(tilt=0.0)
 d.ctrl[:] = 0.05
