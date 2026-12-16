@@ -28,6 +28,11 @@ def reset(tilt=0.0):
 print("MuJoCo", mujoco.__version__, "| total mass:", round(m.body_mass.sum(), 3), "kg")
 
 with mujoco.viewer.launch_passive(m, d) as viewer:
+    viewer.cam.type = mujoco.mjtCamera.mjCAMERA_TRACKING
+    viewer.cam.trackbodyid = chassis
+    viewer.cam.distance = 0.8
+    viewer.cam.elevation = -15
+        
     print(f"\nDriving with {TORQUE:+.3f} N*m on both wheels from upright")
     reset(tilt=0.0)
     d.ctrl[:] = TORQUE
