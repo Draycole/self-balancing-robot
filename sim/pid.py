@@ -11,14 +11,15 @@ d = mujoco.MjData(m)
 chassis = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "chassis")
 
 # ---- tunable gains (torque is the TOTAL across both wheels) ----
-KP, KD, KI = 0.6, 0.02, 0.0
+KP, KD, KI = 0.6, 0.0, 0.0   #0.6, 0.02, 0
 CTRL_EVERY = 5                        # 5 physics steps of 2 ms -> controller at 100 Hz
 DT_CTRL = CTRL_EVERY * m.opt.timestep
 FALL_ANGLE = 0.8                      # rad; treat as fallen beyond this
-START_TILT = 0.05                     # rad (~3 deg)
+START_TILT = -0.17      #og = 0.05               # rad (~3 deg)
 
 # ---- push perturbation settings ----
 push_steps_left = 0
+push_steps_right = 0
 PUSH_FORCE_X = 2.5                    # N along world +x (try -2.5 for -x)
 
 def pitch():
@@ -35,9 +36,14 @@ def reset(tilt):
 
 def key_callback(keycode):
     global push_steps_left
+    global push_steps_right
     if keycode == ord("p") or keycode == ord("P"):
         push_steps_left = 20          # 20 * 0.01 s = 0.20 s push
-        print("Push triggered!")
+        print("Left Push triggered!")
+
+    if keycode == ord("q") or keycode == ord("Q"):
+        push_steps_right = 20          # 20 * 0.01 s = 0.20 s push
+        print("Right Push triggered!")
 
 integral = 0.0
 def controller():
@@ -66,6 +72,10 @@ with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:
             d.xfrc_applied[chassis, 0] = PUSH_FORCE_X
             push_steps_left -= 1
 
+        if push_steps_right > 0:
+            d.xfrc_applied[chassis, 0] = -PUSH_FORCE_X
+            push_steps_right -= 1
+
         tau = controller()
         for _ in range(CTRL_EVERY):
             mujoco.mj_step(m, d)
@@ -93,5 +103,5 @@ ax[2].plot(log["t"], log["tau"]);    ax[2].set_ylabel("total torque (N·m)")
 ax[2].set_xlabel("time (s)")
 for a in ax: a.grid(True)
 plt.tight_layout()
-plt.savefig("step2_pid.png", dpi=120)
-print("Saved step2_pid.png")
+plt.savefig("pid-graph.png", dpi=120)
+print("Saved pid-graph.png")
