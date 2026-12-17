@@ -17,6 +17,10 @@ DT_CTRL = CTRL_EVERY * m.opt.timestep
 FALL_ANGLE = 0.8                      # rad; treat as fallen beyond this
 START_TILT = 0.05                     # rad (~3 deg)
 
+# ---- push perturbation settings ----
+push_steps_left = 0
+PUSH_FORCE_X = 2.5                    # N along world +x (try -2.5 for -x)
+
 def pitch():
     R = d.xmat[chassis].reshape(3, 3)
     return np.arctan2(R[0, 2], R[2, 2])
@@ -28,6 +32,12 @@ def reset(tilt):
     mujoco.mj_resetData(m, d)
     d.qpos[3:7] = [np.cos(tilt / 2), 0, np.sin(tilt / 2), 0]
     mujoco.mj_forward(m, d)
+
+def key_callback(keycode):
+    global push_steps_left
+    if keycode == ord("p") or keycode == ord("P"):
+        push_steps_left = 20          # 20 * 0.01 s = 0.20 s push
+        print("Push triggered!")
 
 integral = 0.0
 def controller():
@@ -42,7 +52,7 @@ def controller():
 log = {"t": [], "pitch": [], "x": [], "tau": []}
 
 reset(START_TILT)
-with mujoco.viewer.launch_passive(m, d) as viewer:
+with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:
     viewer.cam.type = mujoco.mjtCamera.mjCAMERA_TRACKING
     viewer.cam.trackbodyid = chassis
     viewer.cam.distance = 0.8
@@ -50,6 +60,11 @@ with mujoco.viewer.launch_passive(m, d) as viewer:
 
     while viewer.is_running():
         t_start = time.time()
+
+        d.xfrc_applied[:, :] = 0.0
+        if push_steps_left > 0:
+            d.xfrc_applied[chassis, 0] = PUSH_FORCE_X
+            push_steps_left -= 1
 
         tau = controller()
         for _ in range(CTRL_EVERY):
