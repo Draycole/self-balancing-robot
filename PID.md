@@ -29,4 +29,8 @@ This sounds alright but there's a hidden issue. If the robot leans too much the 
 
 The main issue with proportional control is that it inadvertently produces oscillation about the eq point. So because the forces are both being applied from either side one after the other then periodic motion naturally happens as a result. 
 
+<p align="center"> <img src="assets/pcontrol-plot.png" width="350"> </p>  
+
+As you can see from the plot (pitch refers to the tilt of the robot), the pitch oscillates about the eq position. The control input at the bottom also oscillates and grows with increasing pitch since they are directly proportional. (the straight line is the return to zero after the simulation is finished). 
+
 
