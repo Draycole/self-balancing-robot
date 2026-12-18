@@ -21,6 +21,11 @@ $K_p$ is the fundamental term in a PID controller, the lowest for of a PID contr
 
 $\tau$ = $K_p$• e
 
-If we have only proportional correction in our controller, then the input changes depend only on how much the error is. So if the robot is far from the eq position, then the correction force would be large, and if the error is small then the corrective force would be small. 
+If we have only proportional correction in our controller, then the input changes depend only on how much the error is. So if the robot is far from the eq position, then the correction force would be large, and if the error is small then the corrective force would be small.  
+This sounds alright but there's a hidden issue. If the robot leans too much the right, the controller applies a leftward force. This force would make the robot pass eq and now be at the left. The cotroller notices this and applies a rightward force. This control force pushes the robot to the right and now we're right bach where we started.  
+
+<p align="center"> <img src="assets/PController.gif" width="350"> </p>
+
+The issue with only proportional con
 
 
