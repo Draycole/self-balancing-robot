@@ -39,4 +39,15 @@ The D in $K_d$ stands for derivative, it handles derivative control.
 
 $\tau$ = $K_d$• $\dot{e}$  
 
-In derivative control, the torque $\tau$ applies a force according to how fast the error is changing. So in theory, your robot can be far from eq, but as long as it's stable and not changing (the error doesn't grow or shrink), then the derivative control won't have any effect
+In derivative control, the torque $\tau$ applies a force according to how fast the error is changing. So in theory, your robot can be far from eq, but as long as it's stable and not changing (the error doesn't grow or shrink), then the derivative control won't have any effect on the robot.  
+
+Let's break it down.   
+
+For $K_p$, the torque is applied as a direct response to how much the error, $\theta$ is. So if the robot is tilted $4^o$, then the torque would be greater than if it was tilted just $0.5^o$. It's a simple direct relationship.  
+But for $K_d$, the torque is applied based on how fast the robot is falling. If the robot is falling very slowly, $\tau$ would be small, if the robot is falling down very fast, the corrective torque would be very high. 
+
+<p align="center"> <img src="assets/dcontrol-plot.png" width="350"> </p>  
+
+The bottom plot is the torque and the top graph is the pitch.  
+It's a bit difficult to see (you won't even notice it in the simulation) but I hope you're able to get the idea.  
+The point is that the highest values of the the control torque, $\tau$, happen when the pitch changes the fastest. So during extreme spikes and dips, that's when the correction is the strongest

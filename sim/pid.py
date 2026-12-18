@@ -11,11 +11,11 @@ d = mujoco.MjData(m)
 chassis = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "chassis")
 
 # ---- tunable gains (torque is the TOTAL across both wheels) ----
-KP, KD, KI = 0.0, 0.0, 1.0   #0.6, 0.02, 0
+KP, KD, KI = 0.0, 3, 0.0   #0.6, 0.02, 0
 CTRL_EVERY = 5                        # 5 physics steps of 2 ms -> controller at 100 Hz
 DT_CTRL = CTRL_EVERY * m.opt.timestep
-FALL_ANGLE = 0.8                      # rad; i'm going to assume it's fallen beyond this
-START_TILT = 0.0      #og = 0.05               # rad (~3 deg)
+FALL_ANGLE = 1.309  #0.8                  # ~45 deg    # rad; i'm going to assume it's fallen beyond this
+START_TILT = 0.09      #og = 0.05               # rad (~3 deg)
 
 # ---- push perturbation settings ----
 push_steps_left = 0
@@ -86,9 +86,11 @@ with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:
         log["tau"].append(tau)
 
         if abs(pitch()) > FALL_ANGLE:
-            print(f"Fell at t={d.time:.2f} s. Resetting.")
-            integral = 0.0
-            reset(START_TILT)
+            print(f"Robot fell at t={d.time:.2f} s. Simulation stopped.")
+            break
+            #print(f"Fell at t={d.time:.2f} s. Resetting.")
+            #integral = 0.0
+            #reset(START_TILT)
 
         viewer.sync()
         sleep = DT_CTRL - (time.time() - t_start)   # keep it real-time
