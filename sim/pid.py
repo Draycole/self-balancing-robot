@@ -11,16 +11,16 @@ d = mujoco.MjData(m)
 chassis = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "chassis")
 
 # ---- tunable gains (torque is the TOTAL across both wheels) ----
-KP, KD, KI = 0.0, 0.2, 0.0   #0.6, 0.02, 0
+KP, KD, KI = 0.7, 0.2, 0.9   #0.6, 0.02, 0
 CTRL_EVERY = 5                        # 5 physics steps of 2 ms -> controller at 100 Hz
 DT_CTRL = CTRL_EVERY * m.opt.timestep
 FALL_ANGLE = 1.309  #0.8                  # ~45 deg    # rad; i'm going to assume it's fallen beyond this
-START_TILT = 0.09      #og = 0.05               # rad (~3 deg)
+START_TILT = 0.05      #og = 0.05               # rad (~3 deg)
 
 # ---- push perturbation settings ----
 push_steps_left = 0
 push_steps_right = 0
-PUSH_FORCE_X = 2.5                    # N along world +x (try -2.5 for -x)
+PUSH_FORCE_X = 2.5                    # N along world +x (-2.5 for -x)
 
 def pitch():
     R = d.xmat[chassis].reshape(3, 3)
@@ -99,6 +99,7 @@ with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:
         sleep = DT_CTRL - (time.time() - t_start)   # keep it real-time
         if sleep > 0:
             time.sleep(sleep)
+
 
 # ---- after closing the viewer: save a plot ----
 fig, ax = plt.subplots(3, 1, sharex=True, figsize=(9, 7))
