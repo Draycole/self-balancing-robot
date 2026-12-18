@@ -19,7 +19,7 @@ U = $K_p$ • e  +  $K_d$ • e'  +  ∫$K_i$ • e
 
 $K_p$ is the fundamental term in a PID controller, the lowest for of a PID controller is a P controller. This would only have the proportional control. 
 
-$\tau$ = $K_p$• e
+$\tau$ = $K_p$• $\theta$
 
 If we have only proportional correction in our controller, then the input changes depend only on how much the error is. So if the robot is far from the eq position, then the correction force would be large, and if the error is small then the corrective force would be small.  
   
@@ -37,7 +37,7 @@ As you can see from the plot (pitch refers to the tilt of the robot), the pitch 
 
 The D in $K_d$ stands for derivative, it handles derivative control. 
 
-$\tau$ = $K_d$• $\dot{e}$  
+$\tau$ = $K_d$ •   $\frac{d\theta}{dt}$
 
 In derivative control, the torque $\tau$ applies a force according to how fast the error is changing. So in theory, your robot can be far from eq, but as long as it's stable and not changing (the error doesn't grow or shrink), then the derivative control won't have any effect on the robot.  
 
@@ -50,4 +50,12 @@ But for $K_d$, the torque is applied based on how fast the robot is falling. If 
 
 The bottom plot is the torque and the top graph is the pitch.  
 It's a bit difficult to see (you won't even notice it in the simulation) but I hope you're able to get the idea.  
-The point is that the highest values of the the control torque, $\tau$, happen when the pitch changes the fastest. So during extreme spikes and dips, that's when the correction is the strongest
+The point is that the highest values of the the control torque, $\tau$, happen when the pitch changes the fastest. So during extreme spikes and dips, that's when the correction is the strongest.  
+
+So this is nice because it helps us correct the runaway growth that happens with a solo P controller. By adjusting the input based on how fast the robot is falling (not just how far), we're able to slow down our corrective torque the closer we get to eq. 
+But there's a fat disadvantage. Imagine for some reason I'm able to get my robot to balance in an akward position.  
+
+<p align="center"> <img src="assets/dcontrol-akwbalance.png" width="350"> </p>
+
+If the robot is able to stay still in this position, the rate of change of $\theta$ is zero because it's stable. But it's still very far from eq. The derivative controller doesn't know this, that's not it's job :(  
+That's the major drawback of a solo D controller, but as we'll see, when it's paired with a P controller (making a PD), then we have on our hands a very good algorithm.
