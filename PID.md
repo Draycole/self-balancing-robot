@@ -33,4 +33,10 @@ The main issue with proportional control is that it inadvertently produces oscil
 
 As you can see from the plot (pitch refers to the tilt of the robot), the pitch oscillates about the eq position. The control input at the bottom also oscillates and grows with increasing pitch since they are directly proportional. (the straight line is the return to zero after the simulation is finished). 
 
+### $K_d$
 
+The D in $K_d$ stands for derivative, it handles derivative control. 
+
+$\tau$ = $K_d$• $\dot{e}$  
+
+In derivative control, the torque $\tau$ applies a force according to how fast the error is changing. So in theory, your robot can be far from eq, but as long as it's stable and not changing (the error doesn't grow or shrink), then the derivative control won't have any effect
