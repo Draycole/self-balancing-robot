@@ -47,8 +47,10 @@ with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:  #
             drive_right -= 1        
 
         mujoco.mj_step(m, d)
-
         viewer.sync()
+
+        if i%50 == 0:
+            print(f"x={d.qpos[0]:6.3f} m")
 
         time_until_next_step = m.opt.timestep - (time.time() - step_start)
         if time_until_next_step > 0:
