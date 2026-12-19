@@ -68,6 +68,7 @@ with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:
         t_start = time.time()
 
         d.xfrc_applied[:, :] = 0.0
+        
         if push_steps_left > 0:
             d.xfrc_applied[chassis, 0] = PUSH_FORCE_X
             push_steps_left -= 1

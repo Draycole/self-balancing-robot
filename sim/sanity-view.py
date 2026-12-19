@@ -5,8 +5,8 @@ import mujoco.viewer
 
 # Change this value (in N*m) to test different wheel torques.
 # Note: actuator ctrlrange in your XML is -0.3 to 0.3.
-TORQUE = 5
-STEPS = 500  # 500 * 0.002 s = 1.0 s of simulated motion
+TORQUE = 0.9
+STEPS = 5000  # 500 * 0.002 s = 1.0 s of simulated motion
 
 m = mujoco.MjModel.from_xml_path("models/balancer.xml")
 d = mujoco.MjData(m)
