@@ -65,7 +65,10 @@ with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:  #
         mujoco.mj_step(m, d)
         viewer.sync()
 
-        tau = controller
+        tau = controller()
+
+        x = d.xpos[chassis][0]
+        print(f"x = {x:.3f} m")
 
         time_until_next_step = m.opt.timestep - (time.time() - step_start)
         if time_until_next_step > 0:
