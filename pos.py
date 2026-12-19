@@ -7,8 +7,24 @@ m = mujoco.MjModel.from_xml_path("models/balancer.xml")
 d = mujoco.MjData(m)
 chassis = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "chassis")
 
+KP, KD = 10, 2
 drive_left = 0
 drive_right = 0
+
+def error():
+    x = d.sensordata[3] + d.sensordata[4]
+    return x
+
+def error_rate():
+    dx = d.sensordata[5] + d.sensordata[6]
+    return dx
+
+def controller():
+    e, de = error(), error_rate()
+    tau = KP * e + KD * de
+    u = np.clip(tau / 2, -0.3, 0.3)
+    d.ctrl[:] = u
+    return tau
 
 def key_callback (keycode):
     global drive_left
@@ -49,8 +65,7 @@ with mujoco.viewer.launch_passive(m, d, key_callback=key_callback) as viewer:  #
         mujoco.mj_step(m, d)
         viewer.sync()
 
-        if i%50 == 0:
-            print(f"x={d.qpos[0]:6.3f} m")
+        tau = controller
 
         time_until_next_step = m.opt.timestep - (time.time() - step_start)
         if time_until_next_step > 0:
