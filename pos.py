@@ -12,7 +12,7 @@ drive_left = 0
 drive_right = 0
 
 def error():
-    x = d.sensordata[3] + d.sensordata[4]
+    x = d.xpos[chassis][0]
     return x
 
 def error_rate():
