@@ -52,6 +52,8 @@
 
   <sensor>
     <gyro name="gyro" site="imu"/>
+    <jointpos name="left_encoder" joint="wheel_l"/>
+    <jointpos name="right_encoder" joint="wheel_r"/>
     <jointvel name="wheel_l_vel" joint="wheel_l"/>
     <jointvel name="wheel_r_vel" joint="wheel_r"/>
   </sensor>
