@@ -13,11 +13,20 @@ drive_right = 0
 
 def error():
     x = d.xpos[chassis][0]
-    return x
+    return -x
 
+prev_x = d.xpos[chassis][0]
 def error_rate():
-    dx = d.sensordata[5] + d.sensordata[6]
-    return dx
+
+    global prev_x
+
+    x = d.xpos[chassis][0]
+
+    dx = (x - prev_x) / m.opt.timestep
+
+    prev_x = x
+
+    return -dx
 
 def controller():
     e, de = error(), error_rate()
