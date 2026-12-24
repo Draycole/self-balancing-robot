@@ -11,7 +11,7 @@ d = mujoco.MjData(m)
 chassis = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "chassis")
 
 # ---- tunable gains (torque is the TOTAL across both wheels) ----
-KP, KD, KI = 10, 0.2, 0.01   #0.6, 0.02, 0
+KP, KD, KI = 0.3, 0, 0.01   #10, .2, .01 --#0.6, 0.02, 0
 CTRL_EVERY = 5                        # 5 physics steps of 2 ms -> controller at 100 Hz
 DT_CTRL = CTRL_EVERY * m.opt.timestep
 FALL_ANGLE = 0.8                  # ~45 deg    # rad; i'm going to assume it's fallen beyond this
