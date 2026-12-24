@@ -19,7 +19,7 @@ chassis = mujoco.mj_name2id(
 
 
 # inner (angle) PID gains [og 10, 0.2, 0.01]
-KP, KD, KI = 10, 1, 0.01
+KP, KD, KI = 5, 3, 0.01
 
 # outer (position) PD gains 
 KP_X = 10          #og -0.3
