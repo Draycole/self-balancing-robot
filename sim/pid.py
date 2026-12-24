@@ -22,7 +22,7 @@ chassis = mujoco.mj_name2id(
 KP, KD, KI = 5, 0.5, 0.01
 
 # outer (position) PD gains 
-KP_X = 5          #og -0.3
+KP_X = 2          #og -0.3
 KD_X = 1         #og -0.08
 
 # max chassis lean
