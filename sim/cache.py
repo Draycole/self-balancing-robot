@@ -67,16 +67,16 @@ def key_callback(keycode):
     global drive_right
 
     if keycode == ord("q") or keycode == ord("Q"):
-        drive_left = 200
+        drive_left = 100
         print("Left Wheel Active")
 
     if keycode == ord("p") or keycode == ord("P"):
-        drive_right = 200
+        drive_right = 100
         print("Right Wheel Active")
 
     if keycode == 265:
-        drive_left = 200
-        drive_right = 200
+        drive_left = 100
+        drive_right = 100
         print("Forward drive")
 
 
