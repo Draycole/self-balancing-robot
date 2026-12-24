@@ -33,7 +33,7 @@ def controller():
     tau = KP * e + KD * de
     u = np.clip(tau / 2, -0.3, 0.3)
     d.ctrl[:] = u
-    return tau
+    return u
 
 def key_callback (keycode):
     global drive_left
